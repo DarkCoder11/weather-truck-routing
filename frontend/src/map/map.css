@@ -1,0 +1,57 @@
+.route-label {
+  padding: 5px 10px 5px 9px;
+  font:
+    600 14px "Barlow",
+    sans-serif;
+  color: #0c2730;
+  background: #fff;
+  border: 1px solid #b8c8ca;
+  border-left: 6px solid var(--risk);
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .route-label span {
+    display: none;
+  }
+}
+.route-label[aria-pressed="true"] {
+  color: #fff;
+  background: #063d4b;
+  border-color: #063d4b;
+  border-left-color: var(--risk);
+}
+.route-label:focus-visible {
+  outline: 3px solid #7fb9c2;
+  outline-offset: 1px;
+}
+.truck-marker {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: #fff;
+  background: #063d4b;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 6px rgb(6 61 75 / 45%);
+  pointer-events: none;
+  z-index: 3;
+}
+.maplibregl-popup {
+  z-index: 4;
+  pointer-events: none;
+}
+.maplibregl-popup-content {
+  padding: 10px 14px;
+  font:
+    400 14px/1.45 "Barlow",
+    sans-serif;
+  color: #0c2730;
+  border-radius: 8px;
+}
+.maplibregl-popup-content div div:first-child,
+.maplibregl-popup-content div div:last-child {
+  font-weight: 600;
+}
