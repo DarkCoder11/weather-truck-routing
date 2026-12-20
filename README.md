@@ -3,7 +3,7 @@
 A React and Django app that compares three truck routes by the weather the driver will meet on each, the load weight and the travel time, then recommends one and says why.
 
 - **Live app:** https://weather-truck-routing-ochre.vercel.app
-- **Walkthrough:** _Loom link to be added_
+- **Walkthrough:** https://www.loom.com/share/3851ae264a4745d4ae51e089b41882fc
 
 ## Run it
 
