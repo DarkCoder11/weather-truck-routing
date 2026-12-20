@@ -2,6 +2,8 @@
 
 from django.core.cache import cache
 
+from trips.errors import UpstreamUnavailable
+
 from .http import request
 
 PHOTON_URL = "https://photon.komoot.io/api/"
@@ -23,7 +25,8 @@ def search_places(query: str) -> list[dict]:
         PHOTON_URL,
         params={"q": query, "limit": 10, "lang": "en", "bbox": NORTH_AMERICA_BBOX},
     )
-    response.raise_for_status()
+    if response.status_code != 200:
+        raise UpstreamUnavailable("The place search rejected the request. Please try again.")
 
     places = _to_places(response.json()["features"])
     cache.set(key, places, CACHE_SECONDS)
