@@ -24,10 +24,13 @@ SEVERE_LOAD_LB = 40_000  # heavier than this, 35-44 mph wind is Severe
 
 def wind_risk(mph: float, load_lb: int) -> Risk:
     level = _level(mph, WIND_MPH)
+
     if level == Risk.SEVERE and load_lb > NO_TRAVEL_LOAD_LB:
         return Risk.NO_TRAVEL
+
     if level == Risk.HIGH and load_lb > SEVERE_LOAD_LB:
         return Risk.SEVERE
+
     return level
 
 
@@ -37,6 +40,20 @@ def rain_risk(in_per_hour: float) -> Risk:
 
 def snow_risk(in_per_hour: float) -> Risk:
     return _precipitation_level(in_per_hour, SNOW_IN_HR)
+
+
+def classify_weather(weather: dict, load_lb: int) -> dict:
+    """Judge the weather at one place. The worst hazard sets the level."""
+    weather = {name: float(value) for name, value in weather.items()}
+    hazards = {
+        "wind": wind_risk(weather["wind_mph"], load_lb),
+        "rain": rain_risk(weather["rain_in_hr"]),
+        "snow": snow_risk(weather["snow_in_hr"]),
+    }
+    worst = max(hazards.values())
+    causes = [name for name, level in hazards.items() if level == worst and worst > Risk.LOW]
+
+    return {"weather": weather, "risk": worst.name, "causes": causes}
 
 
 def _level(value: float, bounds: tuple) -> Risk:
@@ -67,17 +84,25 @@ def severity(wind, rain, snow, load_lb: int) -> dict[str, np.ndarray]:
 
     2.0 is the start of High, 2.5 is halfway to Severe, and so on.
     """
-    levels = range(5)
-    wind_severity = np.interp(wind, (0, *WIND_MPH), levels)
-    if load_lb > SEVERE_LOAD_LB:
-        high = (wind_severity >= Risk.HIGH) & (wind_severity < Risk.SEVERE)
-        wind_severity = np.where(high, wind_severity + 1, wind_severity)
-    if load_lb > NO_TRAVEL_LOAD_LB:
-        severe = np.asarray(wind) >= WIND_MPH[2]
-        wind_severity = np.where(severe, float(Risk.NO_TRAVEL), wind_severity)
     by_hazard = {
-        "wind": wind_severity,
-        "rain": np.interp(rain, (0, *RAIN_IN_HR), levels),
-        "snow": np.interp(snow, (0, *SNOW_IN_HR), levels),
+        "wind": _wind_severity(wind, load_lb),
+        "rain": np.interp(rain, (0, *RAIN_IN_HR), list(Risk)),
+        "snow": np.interp(snow, (0, *SNOW_IN_HR), list(Risk)),
     }
-    return {"risk": np.maximum.reduce(list(by_hazard.values())), **by_hazard}
+    worst = np.maximum.reduce(list(by_hazard.values()))
+
+    return {"risk": worst, **by_hazard}
+
+
+def _wind_severity(mph, load_lb: int) -> np.ndarray:
+    severity = np.interp(mph, (0, *WIND_MPH), list(Risk))
+    is_high = (severity >= Risk.HIGH) & (severity < Risk.SEVERE)
+    is_severe_or_worse = severity >= Risk.SEVERE
+
+    if load_lb > SEVERE_LOAD_LB:
+        severity = np.where(is_high, severity + 1, severity)
+
+    if load_lb > NO_TRAVEL_LOAD_LB:
+        severity = np.where(is_severe_or_worse, float(Risk.NO_TRAVEL), severity)
+
+    return severity

@@ -1,3 +1,5 @@
+"""The one place that talks to outside services and translates their failures."""
+
 import httpx
 
 from trips.errors import RateLimited, UpstreamUnavailable
@@ -16,10 +18,13 @@ def request(service: str, method: str, url: str, **kwargs) -> httpx.Response:
         response = _client.request(method, url, **kwargs)
     except httpx.HTTPError as error:
         raise UpstreamUnavailable(f"The {service} service did not respond. Please try again.") from error
+
     if response.status_code == 429:
         raise RateLimited(
             f"The {service} service has reached its usage limit. Try again later.", response.text
         )
+
     if response.status_code >= 500:
         raise UpstreamUnavailable(f"The {service} service is having problems. Please try again.")
+
     return response

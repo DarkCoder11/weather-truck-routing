@@ -5,6 +5,7 @@ class TripNotRoutable(APIException):
     """The request is valid but no truck trip can be planned for it."""
 
     status_code = 422
+    default_detail = "No truck route was found between these places. Try a nearby city."
     default_code = "trip_not_routable"
 
 

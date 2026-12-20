@@ -1,6 +1,6 @@
 from django.test import SimpleTestCase
 
-from trips.services.risk import Risk, legend, rain_risk, severity, snow_risk, wind_risk
+from trips.domain.risk import Risk, legend, rain_risk, severity, snow_risk, wind_risk
 
 
 class RiskTableTests(SimpleTestCase):
@@ -53,4 +53,5 @@ class RiskTableTests(SimpleTestCase):
             for mph in range(0, 80):
                 with self.subTest(mph=mph, load_lb=load_lb):
                     value = severity([mph], [0], [0], load_lb)["risk"][0]
+
                     self.assertEqual(int(value), wind_risk(mph, load_lb))
