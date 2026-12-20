@@ -17,12 +17,20 @@ npm run dev:api   # http://127.0.0.1:8000
 npm run dev:web   # http://localhost:5173, in a second terminal
 ```
 
-`npm test` runs the tests of both apps, and `npm run lint` checks style, types and structure.
+| Command | What it checks |
+| --- | --- |
+| `npm test` | Rules, API and calculations, in about a second |
+| `npm run test:e2e` | The whole app in five browsers, without any outside service |
+| `npm run test:live` | One real trip on the hosted site |
+| `npm run lint` | Style, types and structure |
+
+The browser tests need `npx playwright install` once. Every test case is listed in [docs/TEST_PLAN.md](docs/TEST_PLAN.md).
 
 ## Where things are
 
 ```text
 apps/api/trips     Django API: domain (rules), providers (outside services), services (planning)
+apps/e2e           Browser tests with Playwright
 apps/web/src       React app in Feature-Sliced Design: app, pages, widgets, features, entities, shared
 api/index.py       Vercel entry point for the API
 docs/CODE_STYLE.md The rules this code follows, most of them checked by tools
