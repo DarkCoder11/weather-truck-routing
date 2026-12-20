@@ -23,6 +23,8 @@ const tableStyles = {
   },
   "& th, & td": { pr: 1, "&:last-child": { pr: 0 } },
   "& td:first-of-type": { fontFamily: NUMERIC_FONT, fontWeight: 600, fontSize: "1rem" },
+  // The narrowest phones have no room for the arrival on one line.
+  "@media (max-width: 359px)": { "& td:nth-of-type(2)": { whiteSpace: "normal" } },
   "& tbody tr:hover": { bgcolor: "#e7efef" },
   "& button": {
     font: "inherit",
