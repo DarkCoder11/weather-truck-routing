@@ -32,7 +32,7 @@ export function TripForm({ loading, onSubmit }: Props) {
   const [interval, setInterval] = useState<Interval>(25);
   const [attempted, setAttempted] = useState(false);
 
-  const zone = origin ? timezoneAt(origin) : departure.tz().format("z");
+  const zone = origin ? timezoneAt(origin) : undefined;
   const loadLb = Number(load);
   const errors = {
     origin: !origin && "Choose a place from the list",
