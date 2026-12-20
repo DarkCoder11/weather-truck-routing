@@ -10,23 +10,32 @@ A React and Django app that compares three truck routes by the weather the drive
 You need Python 3.12 and Node 22 or newer. No API keys or database.
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 npm install
 
 npm run dev:api   # http://127.0.0.1:8000
 npm run dev:web   # http://localhost:5173, in a second terminal
 ```
 
-`npm test` runs the tests of both apps.
+`npm test` runs the tests of both apps, and `npm run lint` checks style, types and structure.
+
+## Where things are
+
+```text
+apps/api/trips     Django API: domain (rules), providers (outside services), services (planning)
+apps/web/src       React app in Feature-Sliced Design: app, pages, widgets, features, entities, shared
+api/index.py       Vercel entry point for the API
+docs/CODE_STYLE.md The rules this code follows, most of them checked by tools
+```
 
 ## How a trip is planned
 
-1. **Routes** (`services/routing.py`). Valhalla's truck profile returns the fastest route and its alternatives for the gross weight (load plus a 35,000 lb tractor-trailer). If fewer than three are clearly different, the route is pushed through points left and right of the fastest one. Candidates that overlap, backtrack or take far longer are used only when nothing better exists.
-2. **Checkpoints** (`services/planner.py`). One every 10, 25 or 50 miles plus the destination. Arrival times follow the time of each maneuver, not an average speed.
-3. **Weather** (`services/weather.py`). Open-Meteo's hourly forecast at each checkpoint, read at the truck's arrival time there.
-4. **Risk** (`services/risk.py`). The table and load rules from the brief. The worst of wind, rain and snow sets the level.
-5. **Recommendation** (`services/recommendation.py`). Routes are compared in the order of the brief: fewest Severe miles, fewest High miles, lowest average risk, shortest time.
-6. **Heatmap** (`apps/web/src/map/heatmapCanvas.ts`). All 48 hours arrive with the plan. The browser works out once which forecast points feed each pixel, so moving the slider only blends numbers and makes no requests.
+1. **Routes** (`services/route_search.py`). Valhalla's truck profile returns the fastest route and its alternatives for the gross weight (load plus a 35,000 lb tractor-trailer). If fewer than three are clearly different, the route is pushed through points left and right of the fastest one. Candidates that overlap, backtrack or take far longer are used only when nothing better exists.
+2. **Checkpoints** (`services/checkpoints.py`). One every 10, 25 or 50 miles plus the destination. Arrival times follow the time of each maneuver, not an average speed.
+3. **Weather** (`providers/open_meteo.py`). Open-Meteo's hourly forecast at each checkpoint, read at the truck's arrival time there.
+4. **Risk** (`domain/risk.py`). The table and load rules from the brief. The worst of wind, rain and snow sets the level.
+5. **Recommendation** (`domain/recommendation.py`). Routes are compared in the order of the brief: fewest Severe miles, fewest High miles, lowest average risk, shortest time.
+6. **Heatmap** (`entities/forecast/lib/HeatmapCanvas.ts`). All 48 hours arrive with the plan. The browser works out once which forecast points feed each pixel, so moving the slider only blends numbers and makes no requests.
 
 ## Decisions where the brief leaves room
 
