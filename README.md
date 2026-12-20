@@ -7,7 +7,7 @@ A React and Django app that compares three truck routes by the weather the drive
 
 ## Run it
 
-You need Python 3.12 and Node 22 or newer. No API keys or database.
+You need Python 3.12 and Node 24. No API keys or database.
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt

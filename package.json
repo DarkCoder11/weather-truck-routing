@@ -15,5 +15,8 @@
     "lint:api": "cd apps/api && ../../.venv/bin/ruff check . && ../../.venv/bin/ruff format --check .",
     "lint:web": "npm run lint -w web && npm run typecheck -w web",
     "format": "cd apps/api && ../../.venv/bin/ruff format . && cd ../.. && npm run format -w web"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }
