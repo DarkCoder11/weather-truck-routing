@@ -1,5 +1,5 @@
 line-length = 110
 
 [lint]
-select = ["E", "F", "I", "B", "UP"]
+select = ["E", "F", "I", "B", "UP", "C90", "SIM", "N"]
 ignore = ["B905"]

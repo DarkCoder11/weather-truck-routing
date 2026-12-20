@@ -1,13 +1,19 @@
 {
   "name": "weather-truck-routing",
   "private": true,
-  "workspaces": ["apps/web"],
+  "workspaces": [
+    "apps/web"
+  ],
   "scripts": {
     "dev:api": "cd apps/api && DJANGO_DEBUG=1 ../../.venv/bin/python manage.py runserver",
     "dev:web": "npm run dev -w web",
     "build": "npm run build -w web",
     "test": "npm run test:api && npm run test:web",
     "test:api": "cd apps/api && DJANGO_DEBUG=1 ../../.venv/bin/python manage.py test",
-    "test:web": "npm test -w web"
+    "test:web": "npm test -w web",
+    "lint": "npm run lint:api && npm run lint:web",
+    "lint:api": "cd apps/api && ../../.venv/bin/ruff check . && ../../.venv/bin/ruff format --check .",
+    "lint:web": "npm run lint -w web && npm run typecheck -w web",
+    "format": "cd apps/api && ../../.venv/bin/ruff format . && cd ../.. && npm run format -w web"
   }
 }
