@@ -165,6 +165,11 @@ class PlanTests(SimpleTestCase):
         _, plan = self.plan(lambda lat, lon: 40 if lat > 40.5 and -93 < lon < -91 else 10)
         self.assertEqual(plan["recommendation"]["route_id"], "C")
 
+    def test_a_detour_is_not_preferred_just_because_it_is_longer(self):
+        # Every route meets the same short stretch of moderate wind at the origin.
+        _, plan = self.plan(lambda lat, lon: 30 if lon > -88.1 else 10)
+        self.assertEqual(plan["recommendation"]["route_id"], "A")
+
     def test_heatmap_covers_every_hour_from_0_to_48(self):
         _, plan = self.plan(lambda lat, lon: 30)
         heatmap = plan["heatmap"]

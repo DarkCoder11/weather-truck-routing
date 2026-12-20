@@ -2,8 +2,8 @@
 
 A React and Django app that compares three truck routes by the weather the driver will meet on each, the load weight and the travel time, then recommends one and says why.
 
-- **Live app:** _link_
-- **Walkthrough:** _link_
+- **Live app:** https://weather-truck-routing-ochre.vercel.app
+- **Walkthrough:** _Loom link to be added_
 
 ## Run it
 
@@ -36,7 +36,7 @@ Tests: `DJANGO_DEBUG=1 ../.venv/bin/python manage.py test` in `backend`, `npm te
 | Rain of exactly 0.25 in/hr is in two columns | Shared boundaries take the higher level. Exactly 1.00 in/hr of rain or 3.0 of snow is Severe, because No Travel is written as "greater than". |
 | Where does No Travel rank? | Above Severe: fewest No Travel miles is compared first. If every route has some, the app recommends none and says to delay. |
 | What does a checkpoint cover? | The road halfway to each neighbor, so miles by risk always add up to the route's length. |
-| Average risk | Low to No Travel count as 0 to 4, weighted by miles. |
+| Average risk | Low to No Travel count as 0 to 4, weighted by miles and compared to one decimal. Finer differences mostly reflect route length, and would favor a detour with the same risky miles. |
 | Wind | Sustained wind, as the table says "wind". Gusts are shown but do not change the level. |
 | Hour 0 on the slider | The departure, so the heatmap and the truck marker line up with the trip. |
 | Time zones | Departure is local time at the origin, arrival is local time at each checkpoint. |

@@ -27,26 +27,25 @@ def recommend(routes: list[dict]) -> dict:
 
 
 def _reason(best: dict, ranked: list[dict]) -> str:
+    """Explain the pick against the fastest route, or against the runner-up if it is the fastest."""
     if len(ranked) == 1:
         return f"Route {best['id']} is the only truck route found for this trip."
-    reason = f"Route {best['id']} {_deciding_difference(best, ranked[1])}."
     fastest = min(ranked, key=lambda route: route["summary"]["duration_s"])
+    if fastest is best:
+        return f"Route {best['id']} is the fastest and {_advantage(best, ranked[1])}."
     extra_minutes = round((best["summary"]["duration_s"] - fastest["summary"]["duration_s"]) / 60)
-    if extra_minutes >= 1:
-        hours, minutes = divmod(extra_minutes, 60)
-        extra = f"{hours} h {minutes} min" if hours else f"{minutes} min"
-        reason += f" It takes {extra} longer than Route {fastest['id']}, the fastest option."
-    return reason
+    hours, minutes = divmod(extra_minutes, 60)
+    extra = f"{hours} h {minutes} min" if hours else f"{minutes} min"
+    return (
+        f"Route {best['id']} {_advantage(best, fastest)}. "
+        f"It takes {extra} longer than Route {fastest['id']}, the fastest option."
+    )
 
 
-def _deciding_difference(best: dict, runner_up: dict) -> str:
-    for name, value in CRITERIA:
-        ours, theirs = value(best["summary"]), value(runner_up["summary"])
-        if ours == theirs:
-            continue
-        if name == "travel time":
-            return f"is the fastest, and its weather risk is equal to Route {runner_up['id']}"
-        if name == "average risk":
-            return f"has the lowest average risk, {ours:.2f} against {theirs:.2f} on Route {runner_up['id']}"
-        return f"has the fewest {name}, {ours} against {theirs} on Route {runner_up['id']}"
-    return f"matches Route {runner_up['id']} on every measure"
+def _advantage(best: dict, rival: dict) -> str:
+    for name, value in CRITERIA[:-1]:
+        ours, theirs = value(best["summary"]), value(rival["summary"])
+        if ours != theirs:
+            comparison = "lower" if name == "average risk" else "fewer"
+            return f"has {comparison} {name} than Route {rival['id']}, {ours} against {theirs}"
+    return f"has the same weather risk as Route {rival['id']}"

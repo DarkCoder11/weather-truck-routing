@@ -25,7 +25,7 @@ export function RouteCard({ route, selected, recommended, onSelect, onHover }: P
     ...(byRisk.NO_TRAVEL > 0 ? [{ label: "No Travel", value: miles(byRisk.NO_TRAVEL) }] : []),
     { label: "Severe", value: miles(byRisk.SEVERE) },
     { label: "High", value: miles(byRisk.HIGH) },
-    { label: "Average risk", value: `${summary.average_risk.toFixed(2)} / 4` },
+    { label: "Average risk", value: `${summary.average_risk.toFixed(1)} / 4` },
   ];
 
   return (

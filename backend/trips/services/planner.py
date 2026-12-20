@@ -108,7 +108,9 @@ def _summarise(route: RouteLine, checkpoints: list[dict], departure: datetime) -
         "duration_s": round(route.duration_s),
         "arrival": departure.astimezone(UTC) + timedelta(seconds=round(route.duration_s)),
         "miles_by_risk": {name: round(miles, 1) for name, miles in miles_by_risk.items()},
-        "average_risk": round(weighted / route.distance_mi, 2),
+        # One decimal, as shown to the driver. Finer differences mostly reflect route length:
+        # the same risky miles average out lower on a longer route.
+        "average_risk": round(weighted / route.distance_mi, 1),
         "max_risk": max(Risk[checkpoint["risk"]] for checkpoint in checkpoints).name,
     }
 
