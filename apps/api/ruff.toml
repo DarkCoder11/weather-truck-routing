@@ -1,5 +1,4 @@
 line-length = 110
-extend-exclude = ["frontend"]
 
 [lint]
 select = ["E", "F", "I", "B", "UP"]

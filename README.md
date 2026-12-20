@@ -10,15 +10,14 @@ A React and Django app that compares three truck routes by the weather the drive
 You need Python 3.12 and Node 22 or newer. No API keys or database.
 
 ```bash
-# API on http://127.0.0.1:8000
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-cd backend && DJANGO_DEBUG=1 ../.venv/bin/python manage.py runserver
+npm install
 
-# Web app on http://localhost:5173 (second terminal)
-cd frontend && npm install && npm run dev
+npm run dev:api   # http://127.0.0.1:8000
+npm run dev:web   # http://localhost:5173, in a second terminal
 ```
 
-Tests: `DJANGO_DEBUG=1 ../.venv/bin/python manage.py test` in `backend`, `npm test` in `frontend`.
+`npm test` runs the tests of both apps.
 
 ## How a trip is planned
 
@@ -27,7 +26,7 @@ Tests: `DJANGO_DEBUG=1 ../.venv/bin/python manage.py test` in `backend`, `npm te
 3. **Weather** (`services/weather.py`). Open-Meteo's hourly forecast at each checkpoint, read at the truck's arrival time there.
 4. **Risk** (`services/risk.py`). The table and load rules from the brief. The worst of wind, rain and snow sets the level.
 5. **Recommendation** (`services/recommendation.py`). Routes are compared in the order of the brief: fewest Severe miles, fewest High miles, lowest average risk, shortest time.
-6. **Heatmap** (`frontend/src/map/heatmapCanvas.ts`). All 48 hours arrive with the plan. The browser works out once which forecast points feed each pixel, so moving the slider only blends numbers and makes no requests.
+6. **Heatmap** (`apps/web/src/map/heatmapCanvas.ts`). All 48 hours arrive with the plan. The browser works out once which forecast points feed each pixel, so moving the slider only blends numbers and makes no requests.
 
 ## Decisions where the brief leaves room
 
