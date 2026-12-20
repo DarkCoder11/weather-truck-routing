@@ -57,6 +57,12 @@ class PlanApiTests(SimpleTestCase):
         self.assertEqual(checkpoint_miles(50.4, 25).tolist(), [0, 25, 50.4])
         self.assertEqual(checkpoint_miles(60, 25).tolist(), [0, 25, 50, 60])
 
+    def test_each_checkpoint_covers_the_road_halfway_to_its_neighbors(self):
+        _, plan = self.plan(lambda lat, lon: 10, interval_mi=50)
+        covers = [checkpoint["covers_mi"] for checkpoint in plan["routes"][0]["checkpoints"]]
+
+        self.assertEqual(covers[:3], [25, 50, 50])
+
     def test_miles_by_risk_add_up_to_the_route(self):
         _, plan = self.plan(lambda lat, lon: 40 if lon < -92 else 10)
         for route in plan["routes"]:

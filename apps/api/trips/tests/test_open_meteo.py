@@ -22,3 +22,9 @@ class OpenMeteoTests(SimpleTestCase):
             request.side_effect = [daily]
             with self.assertRaises(RateLimited):
                 open_meteo.request_patiently({})
+
+    def test_showers_count_as_rain(self):
+        hourly = {name: [0.0] for name in open_meteo.VARIABLES} | {"time": [0]}
+        forecast = open_meteo.parse_forecast(hourly | {"rain": [0.2], "showers": [0.1]})
+
+        self.assertAlmostEqual(forecast.rain_in_hr[0], 0.3)

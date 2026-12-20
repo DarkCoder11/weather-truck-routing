@@ -2,7 +2,7 @@ import numpy as np
 from django.test import SimpleTestCase
 
 from trips.domain.geometry import decode_polyline
-from trips.domain.route_comparison import backtrack
+from trips.domain.route_comparison import backtrack, good_options
 from trips.domain.route_line import RouteLine
 from trips.providers.valhalla import parse_trip
 
@@ -33,3 +33,16 @@ class RouteGeometryTests(SimpleTestCase):
 
         self.assertGreater(backtrack(route), 0.8)
         self.assertEqual(backtrack(straight_route()), 0)
+
+    def test_a_route_that_drives_a_road_twice_is_not_a_good_option(self):
+        fastest, clean = straight_route(), straight_route(0.8, hours=11)
+
+        # The same detour, with a side trip of one degree out and back in the middle.
+        side_trip = np.concatenate([np.linspace(-92, -93, 30), np.linspace(-93, -92, 30)])
+        half = len(clean.lats) // 2
+        lons = np.concatenate([clean.lons[:half], side_trip, clean.lons[half:]])
+        lats = np.concatenate([clean.lats[:half], np.full(60, clean.lats[half]), clean.lats[half:]])
+        with_side_trip = RouteLine(lats, lons, np.linspace(0, clean.duration_s, len(lats)))
+
+        self.assertEqual(len(good_options([fastest, clean])), 2)
+        self.assertEqual(len(good_options([fastest, with_side_trip])), 1)
