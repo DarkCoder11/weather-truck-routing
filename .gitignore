@@ -9,3 +9,5 @@ __pycache__/
 .vercel/
 .DS_Store
 *.tsbuildinfo
+test-results/
+playwright-report/

@@ -2,7 +2,8 @@
   "name": "weather-truck-routing",
   "private": true,
   "workspaces": [
-    "apps/web"
+    "apps/web",
+    "apps/e2e"
   ],
   "scripts": {
     "dev:api": "cd apps/api && DJANGO_DEBUG=1 ../../.venv/bin/python manage.py runserver",
@@ -11,10 +12,13 @@
     "test": "npm run test:api && npm run test:web",
     "test:api": "cd apps/api && DJANGO_DEBUG=1 ../../.venv/bin/python manage.py test",
     "test:web": "npm test -w web",
-    "lint": "npm run lint:api && npm run lint:web",
+    "lint": "npm run lint:api && npm run lint:web && npm run lint:e2e",
     "lint:api": "cd apps/api && ../../.venv/bin/ruff check . && ../../.venv/bin/ruff format --check .",
     "lint:web": "npm run lint -w web && npm run typecheck -w web",
-    "format": "cd apps/api && ../../.venv/bin/ruff format . && cd ../.. && npm run format -w web"
+    "format": "cd apps/api && ../../.venv/bin/ruff format . && cd ../.. && npm run format -w web",
+    "test:e2e": "npm test -w e2e",
+    "test:live": "npm run test:live -w e2e",
+    "lint:e2e": "npm run lint -w e2e && npm run typecheck -w e2e"
   },
   "engines": {
     "node": "24.x"

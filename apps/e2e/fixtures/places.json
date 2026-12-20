@@ -1,0 +1,32 @@
+[
+  {
+    "label": "San Francisco, California",
+    "lat": 37.7879363,
+    "lon": -122.4075201
+  },
+  {
+    "label": "San Francisco Bay Area, San Francisco, California",
+    "lat": 37.7884969,
+    "lon": -122.3558473
+  },
+  {
+    "label": "San Francisco Bay, California",
+    "lat": 37.7140291,
+    "lon": -122.3077942
+  },
+  {
+    "label": "San Francisco Maritime National Historical Park, San Francisco, California",
+    "lat": 37.810468,
+    "lon": -122.4247697
+  },
+  {
+    "label": "San Francisco State University, 1600 Holloway Avenue, San Francisco, California",
+    "lat": 37.7245167,
+    "lon": -122.4799957
+  },
+  {
+    "label": "San Francisco International Airport, 780 South Airport Boulevard, San Francisco, California",
+    "lat": 37.622452,
+    "lon": -122.3839894
+  }
+]
